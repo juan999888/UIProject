@@ -57,7 +57,15 @@ export class Login {
           localStorage.setItem('token', data.token);
           localStorage.setItem('userId', data.userId.toString());
           localStorage.setItem('rolId', data.rolId .toString());
-          this.router.navigate(['/Actividades']);
+          if (data.rolId == 2) {
+            this.router.navigate(['/Profesor']);
+          }
+          if (data.rolId == 3) {
+            this.router.navigate(['/Actividades']);
+          }/*
+          if (data.rolId == 3) {
+            this.router.navigate(['/Admin']);
+          }*/
         } else {
           alert("Credenciales incorrectas");
         }

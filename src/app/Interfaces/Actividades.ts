@@ -5,4 +5,5 @@ export interface Actividad {
     asignatura: string;
     periodo: Date;
     descripcion: string;
+    estado: string;
 }

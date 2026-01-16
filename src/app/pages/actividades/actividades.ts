@@ -12,13 +12,32 @@ import { Actividad } from '../../Interfaces/Actividades';
 })
 export class Actividades {
 
+  private router = inject(Router);
   private accesoService = inject(SActividades);
   private userId = localStorage.getItem('userId');
   private getActividadesStudent = this.accesoService.verActividades(this.userId!);
+  private getActividadesCalificadas = this.accesoService.verActividadesCalificadas(this.userId!);
+  private getActividadesPendientes = this.accesoService.verActividadesPendientes(this.userId!);
+
+  public actividades = this.getActividadesStudent.value;
+
 
   //listar actividades
-  public actividades = this.getActividadesStudent.value;
+  TodasLasActividsades(){
+    this.actividades = this.getActividadesStudent.value;
+  };
+  //actividades calificadas
+  actividadesCalificadas(){
+    this.actividades = this.getActividadesCalificadas.value;
+  };
+  //actividades pendientes
+  actividadesPendientes(){
+    this.actividades = this.getActividadesPendientes.value;
+  };
   
+  ToBoletin(){
+    this.router.navigate(['/Boletin']);
+  }
     
 
-  }
+}

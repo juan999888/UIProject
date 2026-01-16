@@ -1,6 +1,6 @@
-import { Actividades } from "./Actividades";
+import { Actividad } from "./Actividades";
 
 //Actividades[]
 export interface ActividadesResponse {
-    actividades:Actividades[];
+    actividades:Actividad[];
 }

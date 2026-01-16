@@ -1,12 +1,8 @@
-/*
-{
-    "estudiantesIdEstudiante": 2,
-    "actividadesIdActividad": 1,
-    "estado": "Completada"
-}
-*/
-export interface Actividades {
-    estudiantesIdEstudiante:number;
-    actividadesIdActividad:number;
-    estado:string;
+//titulo, asignatura, periodo, descripcion
+export interface Actividad {
+    id: number;
+    titulo: string;
+    asignatura: string;
+    periodo: Date;
+    descripcion: string;
 }

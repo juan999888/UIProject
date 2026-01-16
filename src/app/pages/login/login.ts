@@ -66,9 +66,6 @@ export class Login {
         alert("Error al iniciar sesión");
       }
     })
-
-
-
   }
   registro() {
     this.router.navigate(['/Registro']);

@@ -38,6 +38,12 @@ export class Actividades {
   ToBoletin(){
     this.router.navigate(['/Boletin']);
   }
+  CerrarSesion(){
+    localStorage.removeItem('userId');
+    localStorage.removeItem('rolId');
+    localStorage.removeItem('token');
+    this.router.navigate(['/']);
+  }
     
 
 }

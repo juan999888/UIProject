@@ -20,8 +20,10 @@ export class Acceso {
     return this.http.post<ResponseAcceso>(`${this.BaseUrl}/Register`, objeto);
   }
   //iniciar sesion
+  //URL: https://localhost:7010/Login/maria.gomez%40email.com/pass456
   iniciarSesion(objeto : login) : Observable <ResponseAcceso>{
     return this.http.post<ResponseAcceso>(`${this.BaseUrl}/Login`, objeto);
+
   }
 
 

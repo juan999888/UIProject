@@ -1,20 +1,20 @@
 import { Component, inject } from '@angular/core';
 import { Acceso } from '../../Services/acceso';
 import { Router } from '@angular/router';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { email } from '@angular/forms/signals';
 import { login } from '../../Interfaces/LogIn';
 
 
 
-import {MatCardModule} from '@angular/material/card';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatInputModule} from '@angular/material/input';
-import {MatButtonModule} from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-login',
-  imports: [MatCardModule,MatFormFieldModule,MatInputModule,MatButtonModule,ReactiveFormsModule],
+  imports: [MatCardModule, MatFormFieldModule, MatInputModule, MatButtonModule, ReactiveFormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -24,37 +24,53 @@ export class Login {
   public FormBuild = inject(FormBuilder);
 
 
-  public FormularioLogin : FormGroup = this.FormBuild.group({
+  /*public FormularioLogin : FormGroup = this.FormBuild.group({
     usuario : ['',[Validators.required]],
     contrasena : ['',[Validators.required]]
-  })
-  iniciarSesion(){
-    if (this.FormularioLogin.invalid) {return;}
+  })*/
+  FormularioLogin = new FormGroup({
+    correo: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    contrasena: new FormControl('', { nonNullable: true, validators: [Validators.required] })
+  });
 
-    const objeto:login = {
-      email : this.FormularioLogin.value.usuario,
-      password : this.FormularioLogin.value.contrasena
+  get correo() {
+    return this.FormularioLogin.controls.correo;
+  }
+  get contrasena() {
+    return this.FormularioLogin.controls.contrasena;
+  }
+
+  iniciarSesion() {
+    if (this.FormularioLogin.invalid) { return; }
+
+    const LogInRes = this.FormularioLogin.getRawValue();
+
+
+    const objeto: login = {
+      email: LogInRes.correo,
+      password: LogInRes.contrasena
     }
+    console.log(objeto);
     this.accesoService.iniciarSesion(objeto).subscribe({
       next: (data) => {
-        if (data.isSucces) {
+        if (data.token != null) {
           localStorage.setItem('token', data.token);
+          localStorage.setItem('userId', data.userId.toString());
+          localStorage.setItem('rolId', data.rolId .toString());
           this.router.navigate(['/Actividades']);
-        }else{
+        } else {
           alert("Credenciales incorrectas");
-          console.log(objeto);
         }
       },
       error: (error) => {
         alert("Error al iniciar sesión");
-        console.log(error);
       }
     })
 
-    
-    
+
+
   }
-  registro(){
+  registro() {
     this.router.navigate(['/Registro']);
   }
 }

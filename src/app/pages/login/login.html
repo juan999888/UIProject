@@ -2,10 +2,10 @@
     <mat-card>
         <mat-card-title>Inicio de sesión</mat-card-title>
         <mat-card-content>
-            <form class="form-custom" [formGroup]="FormularioLogin">
+            <form class="form-custom" [formGroup]="FormularioLogin" (ngSubmit)="iniciarSesion()">
                 <mat-form-field>
-                    <mat-label>Usuario</mat-label>
-                    <input matInput formControlName="usuario">
+                    <mat-label>Correo</mat-label>
+                    <input matInput formControlName="correo">
                 </mat-form-field>
                 <br>
                 <mat-form-field>
